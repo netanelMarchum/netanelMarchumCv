@@ -504,3 +504,82 @@
   }
  }
 }
+
+
+/* Projects: consistent square previews in a single, stable vertical sequence.
+   Keep the hero, project index, typography, colors, and interactions unchanged. */
+.home-portfolio #projects .hp-project-grid {
+  grid-template-columns:minmax(0,1fr);
+  gap:clamp(64px,8vw,112px);
+}
+.home-portfolio #projects .hp-project {
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  align-items:center;
+  gap:clamp(28px,5vw,72px);
+}
+.home-portfolio #projects .hp-project .hp-project-frame {
+  grid-column:1;
+  grid-row:1;
+  width:100%;
+  aspect-ratio:1;
+}
+.home-portfolio #projects .hp-project .hp-project-copy {
+  grid-column:2;
+  grid-row:1;
+  display:block;
+  max-width:none;
+}
+.home-portfolio #projects .hp-project-network .hp-project-copy {
+  display:block;
+}
+.home-portfolio #projects .hp-project-network .hp-project-copy > * {
+  grid-column:auto;
+  grid-row:auto;
+}
+.home-portfolio #projects .hp-creative-work {
+  grid-template-columns:minmax(0,1fr);
+  gap:clamp(40px,6vw,72px);
+  margin-top:0;
+}
+.home-portfolio #projects .hp-creative-work > h3 {
+  grid-column:1;
+}
+.home-portfolio #projects .hp-creative-project {
+  display:grid;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  align-items:center;
+  gap:clamp(28px,5vw,72px);
+  min-width:0;
+}
+.home-portfolio #projects .hp-creative-project .hp-project-frame {
+  grid-column:1;
+  grid-row:1;
+  width:100%;
+  aspect-ratio:1;
+}
+.home-portfolio #projects .hp-creative-project > div:last-child {
+  grid-column:2;
+  grid-row:1;
+}
+.home-portfolio #projects .hp-creative-design {
+  margin-top:0;
+}
+@media(max-width:700px) {
+  .home-portfolio #projects .hp-project,
+  .home-portfolio #projects .hp-creative-project {
+    grid-template-columns:minmax(0,1fr);
+    gap:24px;
+  }
+  .home-portfolio #projects .hp-project .hp-project-frame,
+  .home-portfolio #projects .hp-project .hp-project-copy,
+  .home-portfolio #projects .hp-creative-project .hp-project-frame,
+  .home-portfolio #projects .hp-creative-project > div:last-child {
+    grid-column:1;
+    grid-row:auto;
+  }
+  .home-portfolio #projects .hp-project .hp-project-frame,
+  .home-portfolio #projects .hp-creative-project .hp-project-frame {
+    width:100%;
+    aspect-ratio:1;
+  }
+}
